@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title description">
+  <title id="title">NetTrace AI architecture</title>
+  <desc id="description">Local dashboard, Go API, SQLite store, allowlisted proxy, optional packet capture, and Windows host inventory helper.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1219"/>
+      <stop offset="1" stop-color="#111d25"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M1 1L11 6L1 11Z" fill="#58d5a0"/>
+    </marker>
+    <style>
+      text { font-family: "Segoe UI", Arial, sans-serif; fill: #e8edf2; }
+      .title { font-size: 34px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #9aa8b4; }
+      .heading { font-size: 20px; font-weight: 650; }
+      .body { font-size: 14px; fill: #aab6c0; }
+      .tiny { font-size: 12px; fill: #8e9ba7; }
+      .card { fill: #121d26; stroke: #2a3945; stroke-width: 2; }
+      .green { fill: #64ddb0; }
+      .line { fill: none; stroke: #58d5a0; stroke-width: 3; marker-end: url(#arrow); }
+      .optional { fill: none; stroke: #8493a0; stroke-width: 2; stroke-dasharray: 8 8; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="900" rx="28" fill="url(#background)"/>
+  <text x="72" y="88" class="title">NetTrace AI</text>
+  <text x="72" y="120" class="subtitle">Local-first traffic observability · metadata only · explicit allowlist</text>
+  <rect x="1135" y="55" width="235" height="42" rx="21" fill="#13271f" stroke="#28543f"/>
+  <text x="1160" y="82" class="tiny green">LOCAL SERVICES ONLY</text>
+
+  <rect x="72" y="220" width="310" height="165" rx="18" class="card"/>
+  <text x="102" y="264" class="heading">React dashboard</text>
+  <text x="102" y="298" class="body">Traffic overview and charts</text>
+  <text x="102" y="326" class="body">Logs, alerts, and explanations</text>
+  <text x="102" y="354" class="body">REST API + WebSocket updates</text>
+
+  <rect x="565" y="175" width="360" height="245" rx="18" class="card"/>
+  <text x="600" y="220" class="heading">Go application</text>
+  <text x="600" y="255" class="body">Loopback-bound REST API</text>
+  <text x="600" y="284" class="body">Read-only live event feed</text>
+  <text x="600" y="313" class="body">Local detection and explanations</text>
+  <text x="600" y="354" class="tiny">Docker mode runs this service in Linux</text>
+  <rect x="600" y="373" width="286" height="26" rx="13" fill="#172a22"/>
+  <text x="615" y="391" class="tiny green">No payload storage or TLS decryption</text>
+
+  <rect x="1080" y="220" width="285" height="165" rx="18" class="card"/>
+  <text x="1110" y="264" class="heading">SQLite</text>
+  <text x="1110" y="298" class="body">Traffic metadata</text>
+  <text x="1110" y="326" class="body">Rule-based alerts</text>
+  <text x="1110" y="354" class="body">Kept until manually cleared</text>
+
+  <path d="M382 285H548" class="line"/>
+  <text x="410" y="266" class="tiny">HTTP + WebSocket</text>
+  <path d="M925 285H1063" class="line"/>
+  <text x="948" y="266" class="tiny">Local storage</text>
+
+  <rect x="565" y="520" width="360" height="165" rx="18" class="card"/>
+  <text x="600" y="565" class="heading">Allowlisted proxy</text>
+  <text x="600" y="600" class="body">Explicit client configuration</text>
+  <text x="600" y="629" class="body">Exact host allowlist; deny by default</text>
+  <text x="600" y="658" class="body">HTTPS CONNECT stays encrypted</text>
+  <path d="M745 420V505" class="line"/>
+  <text x="765" y="470" class="tiny">Proxy metadata events</text>
+
+  <rect x="1080" y="520" width="285" height="165" rx="18" class="card"/>
+  <text x="1110" y="565" class="heading">Authorized targets</text>
+  <text x="1110" y="600" class="body">Only configured hosts</text>
+  <text x="1110" y="629" class="body">HTTP port 80</text>
+  <text x="1110" y="658" class="body">HTTPS tunnel port 443</text>
+  <path d="M925 600H1063" class="line"/>
+
+  <rect x="72" y="520" width="405" height="165" rx="18" class="card"/>
+  <text x="102" y="565" class="heading">Windows inventory helper</text>
+  <text x="102" y="600" class="body">Reads local ARP and TCP tables</text>
+  <text x="102" y="629" class="body">Posts snapshots to loopback API</text>
+  <text x="102" y="658" class="body">No host or subnet probing</text>
+  <path d="M477 600H548" class="optional"/>
+
+  <rect x="72" y="758" width="1293" height="76" rx="16" fill="#0d171e" stroke="#25343e"/>
+  <text x="102" y="792" class="heading">Optional passive capture</text>
+  <text x="390" y="792" class="body">Off by default · requires Npcap and explicit interface · records counters/protocol metadata only</text>
+  <text x="102" y="816" class="tiny">All published ports bind to host loopback in Docker. No active scanning or external AI service.</text>
+</svg>

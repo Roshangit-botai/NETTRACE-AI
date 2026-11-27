@@ -1,0 +1,7 @@
+{
+  "siteTitle": "NetTrace AI",
+  "logoPath": "/nettrace-logo.png",
+  "defaultTheme": "dark",
+  "refreshIntervalMs": 10000,
+  "defaultLogLimit": 50
+}
